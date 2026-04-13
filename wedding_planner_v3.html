@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Day Planner — kenmarewedding.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1e3d3a;
+  --teal-mid:#2a5248;
+  --teal-light:#3d7066;
+  --teal-pale:#e8f0ef;
+  --cream:#f4f0e8;
+  --cream-dark:#e8e2d6;
+  --gold:#b8963e;
+  --gold-light:#d4aa55;
+  --gold-pale:#faf5eb;
+  --text-dark:#1a2e2c;
+  --text-mid:#4a5e5b;
+  --text-light:#7a9290;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,sans-serif;
+}
+body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(--text-dark);font-size:15px}
+.app{max-width:520px;margin:0 auto;min-height:100vh}
+
+/* HEADER */
+.header{background:var(--teal);padding:1.75rem 1.25rem 1.25rem;text-align:center;position:relative}
+.header-eyebrow{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,0.45);text-transform:uppercase;font-weight:500;margin-bottom:.6rem}
+.header-mark{width:32px;height:32px;border:1px solid rgba(255,255,255,0.25);margin:0 auto .6rem;display:flex;align-items:center;justify-content:center}
+.header-mark svg{width:14px;height:14px;fill:rgba(255,255,255,0.6)}
+.header h1{font-family:var(--serif);font-size:24px;font-weight:300;color:#fff;line-height:1.2;letter-spacing:.02em}
+.header h1 em{color:var(--gold-light);font-style:italic}
+.header-sub{font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,0.35);text-transform:uppercase;font-weight:500;margin-top:.4rem}
+.privacy-note{font-size:10px;color:rgba(255,255,255,0.3);margin-top:.6rem;letter-spacing:.03em}
+.privacy-note span{color:rgba(255,255,255,0.5)}
+
+/* NAV */
+.nav{background:var(--teal-mid);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(0,0,0,0.15)}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{flex-shrink:0;padding:11px 13px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.45);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;font-family:var(--sans)}
+.nav-btn.active{color:#fff;border-bottom-color:var(--gold)}
+.nav-btn .nav-dot{width:5px;height:5px;border-radius:50%;background:var(--gold-light);display:inline-block;margin-left:5px;vertical-align:middle;opacity:0}
+.nav-btn.has-data .nav-dot{opacity:1}
+
+/* BODY */
+.body{padding:1.25rem}
+.section{display:none}
+.section.active{display:block}
+
+/* SECTION HEADERS */
+.sec-eyebrow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:3px}
+.sec-title{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--text-dark);margin-bottom:4px;letter-spacing:.01em}
+.sec-sub{font-size:12px;color:var(--text-light);margin-bottom:1.25rem;line-height:1.6;font-weight:300}
+
+/* CARDS */
+.card{background:#fff;border:0.5px solid var(--cream-dark);border-radius:6px;padding:1rem 1.125rem;margin-bottom:.875rem}
+.card-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);font-weight:500;margin-bottom:.75rem}
+.card-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.card-title-row .card-title{margin-bottom:0}
+
+/* PILLS / BADGES */
+.pill{font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;padding:3px 9px;border-radius:2px;display:inline-block}
+.pill-gold{background:var(--gold);color:#fff}
+.pill-teal{background:var(--teal);color:rgba(255,255,255,0.9)}
+.pill-pale{background:var(--cream-dark);color:var(--text-mid)}
+.pill-outline{background:transparent;border:1px solid var(--cream-dark);color:var(--text-light)}
+
+/* FORM ELEMENTS */
+.field{margin-bottom:.875rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-light);margin-bottom:5px}
+.field select,.field input[type=text],.field input[type=date]{width:100%;padding:9px 10px;font-size:14px;font-family:var(--sans);font-weight:300;border:0.5px solid var(--cream-dark);border-radius:4px;background:var(--cream);color:var(--text-dark);-webkit-appearance:none;appearance:none}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.875rem}
+.metric-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:.875rem}
+.metric{background:var(--teal);border-radius:6px;padding:.75rem 1rem}
+.metric-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.45);margin-bottom:3px}
+.metric-value{font-family:var(--serif);font-size:22px;font-weight:300;color:#fff;line-height:1}
+.metric-sub{font-size:11px;color:rgba(255,255,255,0.35);margin-top:3px;font-weight:300}
+.metric.metric-gold{background:var(--gold)}
+.metric.metric-light{background:#fff;border:0.5px solid var(--cream-dark)}
+.metric.metric-light .metric-label{color:var(--text-light)}
+.metric.metric-light .metric-value{color:var(--text-dark)}
+.metric.metric-light .metric-sub{color:var(--text-light)}
+
+/* SLIDERS */
+.slider-wrap{margin-bottom:.6rem;position:relative}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.slider-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--text-light)}
+.slider-value{font-size:12px;font-weight:500;color:var(--text-dark)}
+.slider-lock{width:20px;height:20px;border:0.5px solid var(--cream-dark);border-radius:3px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.slider-lock.locked{background:var(--teal);border-color:var(--teal)}
+.slider-lock svg{width:10px;height:10px}
+.slider-row{display:flex;gap:8px;align-items:center}
+.slider-row input[type=range]{flex:1;accent-color:var(--teal);height:3px}
+.slider-row input[type=range]:disabled{opacity:.4}
+
+/* TIP BOX */
+.tip{background:var(--teal);border-radius:6px;padding:.875rem 1rem;margin-bottom:.875rem}
+.tip p{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;font-weight:300}
+.tip strong{color:#fff;font-weight:500}
+.tip-gold{background:var(--gold-pale);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:.75rem 1rem;margin-bottom:.875rem}
+.tip-gold p{font-size:13px;color:var(--text-mid);line-height:1.6;font-weight:300}
+
+/* COST BREAKDOWN */
+.cost-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:0.5px solid var(--cream-dark);font-size:13px;font-weight:300}
+.cost-row:last-child{border-bottom:none;font-weight:500;font-size:14px;padding-top:10px}
+.cost-row .cost-label{color:var(--text-mid)}
+.cost-row .cost-val{color:var(--text-dark);font-variant-numeric:tabular-nums}
+
+/* QUIZ */
+.quiz-progress{height:3px;background:var(--cream-dark);border-radius:2px;margin-bottom:1.25rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.quiz-q-num{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-light);margin-bottom:.5rem}
+.quiz-q-text{font-family:var(--serif);font-size:19px;font-weight:300;color:var(--text-dark);margin-bottom:1rem;line-height:1.4;letter-spacing:.01em}
+.quiz-opt{border:0.5px solid var(--cream-dark);border-radius:4px;padding:10px 14px;margin-bottom:7px;cursor:pointer;font-size:13px;font-weight:300;color:var(--text-mid);transition:all .15s;background:#fff;font-family:var(--sans)}
+.quiz-opt:hover{border-color:var(--teal-light);background:var(--teal-pale)}
+.quiz-opt.selected{border-color:var(--teal);background:var(--teal);color:#fff}
+.quiz-actions{display:flex;gap:8px;margin-top:1rem}
+.quiz-skip{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--text-light);background:transparent;border:none;cursor:pointer;padding:8px 0;font-family:var(--sans)}
+.quiz-skip:hover{color:var(--text-mid)}
+.calc-btn{flex:1;padding:10px 14px;background:var(--teal);color:#fff;border:none;border-radius:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--sans);transition:background .15s}
+.calc-btn:hover{background:var(--teal-mid)}
+.calc-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* RESULT PANEL */
+.result-panel{background:var(--teal);border-radius:6px;padding:1rem;margin-bottom:.875rem}
+.result-eyebrow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.45);margin-bottom:4px}
+.result-title{font-family:var(--serif);font-size:20px;font-weight:300;color:#fff;margin-bottom:.5rem;line-height:1.3}
+.result-body{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;font-weight:300}
+.result-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.result-tag{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:3px 8px;border-radius:2px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7)}
+.result-tag.highlight{background:var(--gold);color:#fff}
+
+.confidence-bar{margin-top:.75rem;padding-top:.75rem;border-top:0.5px solid rgba(255,255,255,0.15)}
+.confidence-label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.35);margin-bottom:4px}
+.confidence-track{height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden}
+.confidence-fill{height:100%;background:var(--gold-light);border-radius:2px;transition:width .6s ease}
+.confidence-note{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;font-weight:300}
+
+/* RETAKE */
+.retake-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.875rem}
+.retake-btn{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;padding:7px 12px;border:0.5px solid var(--cream-dark);border-radius:4px;background:transparent;cursor:pointer;color:var(--text-light);font-family:var(--sans);transition:all .15s}
+.retake-btn:hover{border-color:var(--text-light);color:var(--text-dark)}
+.retake-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.retake-btn.primary:hover{background:var(--teal-mid)}
+
+/* VENUE */
+.venue-card{background:#fff;border:0.5px solid var(--cream-dark);border-radius:6px;padding:.875rem 1rem;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.venue-card:hover{border-color:var(--teal-light)}
+.venue-card.selected{border-color:var(--teal-light);border-width:1.5px;background:var(--teal-pale)}
+.venue-name{font-size:14px;font-weight:500;color:var(--text-dark);margin-bottom:2px}
+.venue-meta{font-size:11px;color:var(--text-light);font-weight:300}
+.venue-love{font-size:11px;color:var(--gold);font-weight:500;margin-top:4px;display:none}
+.venue-card.match .venue-love{display:block}
+
+.venue-detail{background:var(--teal);border-radius:6px;padding:1rem;margin-bottom:.875rem}
+.vd-name{font-family:var(--serif);font-size:18px;font-weight:300;color:#fff;margin-bottom:2px}
+.vd-sub{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-weight:500;margin-bottom:1rem}
+.vd-row{margin-bottom:9px}
+.vd-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,0.4);margin-bottom:2px}
+.vd-val{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.4;font-weight:300}
+.vd-tip{border-top:0.5px solid rgba(255,255,255,0.12);margin-top:.75rem;padding-top:.75rem}
+.vd-tip-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--gold-light);margin-bottom:3px}
+.vd-tip-val{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.5;font-weight:300}
+.vd-match{background:rgba(255,255,255,0.08);border-radius:4px;padding:.5rem .75rem;margin-top:.75rem}
+.vd-match-label{font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--gold-light);margin-bottom:3px}
+.vd-match-val{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5;font-weight:300}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:10px;align-items:stretch}
+.tl-time{font-size:11px;color:var(--text-light);min-width:42px;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums;font-weight:400}
+.tl-spine{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.tl-line{width:1px;flex:1;background:var(--cream-dark);min-height:8px}
+.tl-body{flex:1;padding-bottom:14px}
+.tl-name{font-size:13px;font-weight:500;color:var(--text-dark)}
+.tl-detail{font-size:12px;color:var(--text-light);margin-top:2px;line-height:1.4;font-weight:300}
+.tl-photo-tag{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-top:4px;font-weight:500}
+
+/* SHOT LIST */
+.shot-section-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--text-light);padding:8px 0 6px;border-bottom:0.5px solid var(--cream-dark);margin-bottom:4px}
+.shot-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--cream-dark)}
+.shot-item:last-child{border-bottom:none}
+.shot-check{width:17px;height:17px;border-radius:3px;border:1.5px solid var(--cream-dark);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px;background:#fff;transition:all .15s}
+.shot-check.on{background:var(--teal);border-color:var(--teal)}
+.shot-text{font-size:13px;color:var(--text-dark);flex:1;line-height:1.4;font-weight:300}
+.shot-tag{font-size:10px;color:var(--text-light);margin-top:2px;font-weight:300}
+.shot-special{font-size:10px;color:var(--gold);font-weight:500}
+.progress-track{height:3px;background:var(--cream-dark);border-radius:2px;margin-bottom:1rem}
+.progress-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .3s}
+
+/* LIGHT / WEATHER */
+.light-bar{height:22px;border-radius:4px;display:flex;overflow:hidden;margin-bottom:6px}
+.light-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,0.75);letter-spacing:.05em;text-transform:uppercase}
+.wx-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:.75rem}
+.wx-cell{background:#fff;border-radius:4px;padding:7px 3px;text-align:center;border:0.5px solid var(--cream-dark)}
+.wx-cell.hl{border-color:var(--teal);border-width:1.5px}
+.wx-month{font-size:10px;color:var(--text-light);margin-bottom:2px;letter-spacing:.04em}
+.wx-pct{font-size:11px;font-weight:500}
+
+/* BUDGET QUESTIONS */
+.bq-opt{display:flex;flex-direction:column;gap:7px;margin-bottom:.875rem}
+.bq-btn{border:0.5px solid var(--cream-dark);border-radius:4px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:300;color:var(--text-mid);transition:all .15s;background:#fff;text-align:left;font-family:var(--sans)}
+.bq-btn:hover{border-color:var(--teal-light);background:var(--teal-pale)}
+.bq-btn.selected{border-color:var(--teal);background:var(--teal-pale);color:var(--teal)}
+.bq-btn .bq-label{font-weight:500;display:block;font-size:13px;color:inherit}
+.bq-btn .bq-desc{font-size:11px;color:var(--text-light);margin-top:2px;display:block;font-weight:300}
+.bq-btn.selected .bq-desc{color:var(--teal-light)}
+
+/* SHOOT RECOMMENDATION */
+.shoot-rec{background:var(--gold-pale);border:0.5px solid var(--cream-dark);border-radius:6px;padding:1rem;margin-bottom:.875rem}
+.shoot-rec-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:.5rem}
+.shoot-option{margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--cream-dark)}
+.shoot-option:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.shoot-option-name{font-size:13px;font-weight:500;color:var(--text-dark);margin-bottom:3px}
+.shoot-option-desc{font-size:12px;color:var(--text-mid);line-height:1.5;font-weight:300}
+.shoot-fit{font-size:11px;color:var(--gold);font-weight:500;margin-top:3px}
+
+/* DIVIDER */
+.divider{height:0.5px;background:var(--cream-dark);margin:1rem 0}
+
+/* SAVE BUDGET */
+.save-btn{width:100%;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;font-family:var(--sans);transition:background .15s;margin-top:.25rem}
+.save-btn:hover{background:var(--teal-mid)}
+.saved-indicator{text-align:center;font-size:11px;color:var(--teal);font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.5rem 0;display:none}
+.saved-indicator.visible{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-eyebrow">kenmarewedding.com &nbsp;·&nbsp; @wildkenmare</div>
+    <div class="header-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+    </div>
+    <h1>Wedding Day <em>Planner</em></h1>
+    <div class="header-sub">Kerry · Ireland · Photography</div>
+    <div class="privacy-note"><span>Everything stays on your device.</span> Nothing is uploaded or stored by us.</div>
+  </div>
+
+  <div class="nav" id="main-nav">
+    <button class="nav-btn active" onclick="show('budget')">Budget<span class="nav-dot"></span></button>
+    <button class="nav-btn" onclick="show('style')">Your style<span class="nav-dot"></span></button>
+    <button class="nav-btn" onclick="show('venues')">Venues<span class="nav-dot"></span></button>
+    <button class="nav-btn" onclick="show('timeline')">Timeline<span class="nav-dot"></span></button>
+    <button class="nav-btn" onclick="show('shots')">Shot list<span class="nav-dot"></span></button>
+    <button class="nav-btn" onclick="show('light')">Light<span class="nav-dot"></span></button>
+  </div>
+
+  <div class="body">
+
+    <!-- ═══ BUDGET ═══ -->
+    <div id="s-budget" class="section active">
+      <div class="sec-eyebrow">Know your numbers</div>
+      <div class="sec-title">Budget planner</div>
+      <div class="sec-sub">Answer a few questions to build a starting point — or skip straight to the sliders and play.</div>
+
+      <div id="budget-questions">
+        <div class="card">
+          <div class="card-title">A few quick questions</div>
+
+          <div class="field"><label>Roughly how many guests?</label>
+            <div class="bq-opt" id="bq-guests">
+              <button class="bq-btn" onclick="setBQ('guests','intimate',this)"><span class="bq-label">Up to 40</span><span class="bq-desc">Intimate — family and close friends</span></button>
+              <button class="bq-btn" onclick="setBQ('guests','medium',this)"><span class="bq-label">40 to 80</span><span class="bq-desc">A proper gathering</span></button>
+              <button class="bq-btn" onclick="setBQ('guests','large',this)"><span class="bq-label">80 to 140</span><span class="bq-desc">The full occasion</span></button>
+              <button class="bq-btn" onclick="setBQ('guests','big',this)"><span class="bq-label">140 plus</span><span class="bq-desc">A big day</span></button>
+            </div>
+          </div>
+
+          <div class="field"><label>What kind of venue are you thinking?</label>
+            <div class="bq-opt" id="bq-venue">
+              <button class="bq-btn" onclick="setBQ('venue','private',this)"><span class="bq-label">Private house or manor</span><span class="bq-desc">Exclusive use, often higher spend</span></button>
+              <button class="bq-btn" onclick="setBQ('venue','boutique',this)"><span class="bq-label">Boutique hotel</span><span class="bq-desc">Character and service, mid-range</span></button>
+              <button class="bq-btn" onclick="setBQ('venue','hotel',this)"><span class="bq-label">Hotel — 4 or 5 star</span><span class="bq-desc">Established venues, clear packages</span></button>
+              <button class="bq-btn" onclick="setBQ('venue','castle',this)"><span class="bq-label">Castle or country house</span><span class="bq-desc">Statement setting, premium pricing</span></button>
+            </div>
+          </div>
+
+          <div class="field"><label>How would you describe your approach to spending?</label>
+            <div class="bq-opt" id="bq-approach">
+              <button class="bq-btn" onclick="setBQ('approach','careful',this)"><span class="bq-label">Careful and considered</span><span class="bq-desc">Quality matters, but so does value</span></button>
+              <button class="bq-btn" onclick="setBQ('approach','balanced',this)"><span class="bq-label">Balanced</span><span class="bq-desc">Splashing out on some things, saving on others</span></button>
+              <button class="bq-btn" onclick="setBQ('approach','generous',this)"><span class="bq-label">Generous where it matters</span><span class="bq-desc">Willing to invest in the things we love</span></button>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="budget-calc-btn" onclick="calcBudget()">Build my starting budget</button>
+          <button class="quiz-skip" onclick="skipBudgetQ()">Skip — take me to the sliders</button>
+        </div>
+      </div>
+
+      <div id="budget-result" style="display:none">
+        <div class="tip-gold" id="budget-intro-tip"><p></p></div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-label">Estimated total</div><div class="metric-value" id="b-total-metric">—</div></div>
+          <div class="metric metric-gold"><div class="metric-label">Photography share</div><div class="metric-value" id="b-photo-pct">—</div><div class="metric-sub">of total</div></div>
+        </div>
+      </div>
+
+      <div id="budget-sliders" style="display:none">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title">Adjust each item</span>
+            <span style="font-size:11px;color:var(--text-light);font-weight:300">Lock to protect a line</span>
+          </div>
+          <div id="slider-rows"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Breakdown</div>
+          <div id="b-breakdown"></div>
+        </div>
+
+        <div class="tip" id="b-tip"><p></p></div>
+
+        <button class="save-btn" onclick="saveBudget()">Save this budget</button>
+        <div class="saved-indicator" id="saved-indicator">Budget saved for this session</div>
+        <div class="retake-row" style="margin-top:.5rem">
+          <button class="retake-btn" onclick="resetBudget()">Start over</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STYLE ═══ -->
+    <div id="s-style" class="section">
+      <div class="sec-eyebrow">Discover your vision</div>
+      <div class="sec-title">Your photo style</div>
+      <div class="sec-sub">A few questions to help you think through what you want from your wedding photography. Answer as many or as few as you like.</div>
+
+      <div id="style-quiz-wrap">
+        <div class="card">
+          <div class="card-title-row">
+            <span class="card-title" id="sq-counter">Question 1 of 8</span>
+            <span class="pill pill-pale" id="sq-min-badge">3 minimum</span>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-fill" id="sq-progress" style="width:0%"></div></div>
+          <div class="quiz-q-num" id="sq-qnum"></div>
+          <div class="quiz-q-text" id="sq-qtext"></div>
+          <div id="sq-opts"></div>
+          <div class="quiz-actions">
+            <button class="quiz-skip" onclick="skipStyleQ()">Skip this question</button>
+            <button class="calc-btn" id="sq-calc-btn" onclick="calcStyle()" disabled>See my style profile</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="style-result" style="display:none">
+        <div class="result-panel" id="style-main-result"></div>
+        <div class="shoot-rec" id="style-shoot-rec"></div>
+        <div class="tip-gold" id="style-nick-note"><p></p></div>
+        <div class="retake-row">
+          <button class="retake-btn" onclick="retakeStyle()">Retake quiz</button>
+          <button class="retake-btn primary" onclick="show('venues')">Explore venues</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VENUES ═══ -->
+    <div id="s-venues" class="section">
+      <div class="sec-eyebrow">Know your location</div>
+      <div class="sec-title">Venue profiles</div>
+      <div class="sec-sub">Thirteen Kerry venues — light behaviour, portrait spots and photographer notes. Tap any venue to explore.</div>
+
+      <div id="venue-match-note" style="display:none" class="tip-gold" ><p id="venue-match-text"></p></div>
+
+      <div id="venue-list"></div>
+      <div id="venue-detail-wrap" style="display:none"></div>
+    </div>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <div id="s-timeline" class="section">
+      <div class="sec-eyebrow">Run of day</div>
+      <div class="sec-title">Day timeline</div>
+      <div class="sec-sub">Photography timing baked in. Your style choices shape this automatically.</div>
+
+      <div class="card" id="timeline-style-note" style="display:none">
+        <div class="card-title">Based on your style profile</div>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.5;font-weight:300" id="timeline-style-text"></p>
+      </div>
+
+      <div class="card">
+        <div class="field"><label>Day format</label>
+          <select id="t-format" onchange="buildTimeline()">
+            <option value="full">Full day</option>
+            <option value="half">Half day / shorter ceremony</option>
+            <option value="elopement">Elopement or micro wedding</option>
+          </select>
+        </div>
+        <div class="field"><label>Ceremony time</label>
+          <select id="t-cer" onchange="buildTimeline()">
+            <option value="12">12:00 noon</option>
+            <option value="13" selected>1:00 pm</option>
+            <option value="14">2:00 pm</option>
+            <option value="15">3:00 pm</option>
+          </select>
+        </div>
+        <div class="field"><label>Guest count</label>
+          <select id="t-guests" onchange="buildTimeline()">
+            <option value="30">Up to 40</option>
+            <option value="60">40 to 80</option>
+            <option value="100" selected>80 to 120</option>
+            <option value="150">120 plus</option>
+          </select>
+        </div>
+        <div class="field"><label>Couple portrait walk?</label>
+          <select id="t-walk" onchange="buildTimeline()">
+            <option value="yes" selected>Yes — golden hour</option>
+            <option value="short">Short — 20 minutes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="card"><div id="tl-output" style="display:flex;flex-direction:column;gap:0"></div></div>
+      <div class="tip" id="tl-tip"><p></p></div>
+    </div>
+
+    <!-- ═══ SHOTS ═══ -->
+    <div id="s-shots" class="section">
+      <div class="sec-eyebrow">Build your album</div>
+      <div class="sec-title">Shot list</div>
+      <div class="sec-sub">Select the moments that matter to you. The story arc builds as you go.</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--text-light);font-weight:300" id="shot-label">0 selected</span>
+        <span class="pill pill-pale" id="shot-status">Start selecting</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="shot-bar" style="width:0%"></div></div>
+
+      <div class="card" id="shot-list-wrap"></div>
+
+      <div class="shoot-rec" id="shot-recommendation" style="display:none">
+        <div class="shoot-rec-title">What this suggests about your shoot</div>
+        <div id="shot-rec-content"></div>
+      </div>
+    </div>
+
+    <!-- ═══ LIGHT ═══ -->
+    <div id="s-light" class="section">
+      <div class="sec-eyebrow">Light & conditions</div>
+      <div class="sec-title">Plan around the light</div>
+      <div class="sec-sub">Golden hour, tide windows, and weather odds — most useful once you have a venue and date in mind.</div>
+
+      <div class="card">
+        <div class="field"><label>Wedding date</label><input type="date" id="w-date" value="2025-09-06" onchange="updateLight()"></div>
+        <div class="field"><label>Venue cluster</label>
+          <select id="w-cluster" onchange="updateLight()">
+            <option value="kenmare">Kenmare area</option>
+            <option value="killarney">Killarney area</option>
+            <option value="coastal">Coastal / Atlantic-facing</option>
+          </select>
+        </div>
+        <div class="field"><label>Coastal or waterside venue?</label>
+          <select id="w-coastal" onchange="updateLight()">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="metric-grid" id="light-metrics"></div>
+
+      <div class="card">
+        <div class="card-title">Light quality across the day</div>
+        <div class="light-bar" id="light-bar"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+          <span style="font-size:10px;color:var(--text-light);display:flex;align-items:center;gap:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#1a1a2e;flex-shrink:0"></i>Night</span>
+          <span style="font-size:10px;color:var(--text-light);display:flex;align-items:center;gap:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#3d5a80;flex-shrink:0"></i>Blue hour</span>
+          <span style="font-size:10px;color:var(--text-light);display:flex;align-items:center;gap:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#c47c2a;flex-shrink:0"></i>Golden hour</span>
+          <span style="font-size:10px;color:var(--text-light);display:flex;align-items:center;gap:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#8aabb8;flex-shrink:0"></i>Soft light</span>
+          <span style="font-size:10px;color:var(--text-light);display:flex;align-items:center;gap:4px"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#c8ba8a;flex-shrink:0"></i>Midday</span>
+        </div>
+      </div>
+
+      <div class="card" id="tide-card" style="display:none">
+        <div class="card-title">Tide window</div>
+        <div id="tide-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Usable light days by month — Kerry</div>
+        <div class="wx-grid" id="wx-grid"></div>
+        <p style="font-size:11px;color:var(--text-light);line-height:1.5;font-weight:300">Historical averages. Usable = not actively raining, workable portrait light.</p>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /app -->
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────
+const state = {
+  budget: { questions:{}, values:{}, saved:false },
+  style:  { answers:{}, result:null, answeredCount:0 },
+  shots:  { checked: new Set() },
+  session: true
+};
+
+// ─── NAV ─────────────────────────────────────────────────────────
+const tabs = ['budget','style','venues','timeline','shots','light'];
+function show(id){
+  tabs.forEach(t=>{
+    document.getElementById('s-'+t).classList.toggle('active', t===id);
+  });
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active', tabs[i]===id);
+  });
+  if(id==='venues') renderVenues();
+  if(id==='timeline') buildTimeline();
+  if(id==='shots') renderShots();
+  if(id==='light') updateLight();
+}
+function markNav(tab){
+  const btns = document.querySelectorAll('.nav-btn');
+  const idx = tabs.indexOf(tab);
+  if(idx>=0) btns[idx].classList.add('has-data');
+}
+
+// ─── BUDGET ──────────────────────────────────────────────────────
+const bqState = {};
+function setBQ(key, val, el){
+  bqState[key] = val;
+  el.closest('.bq-opt').querySelectorAll('.bq-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function skipBudgetQ(){
+  setDefaultSliders();
+  document.getElementById('budget-questions').style.display='none';
+  document.getElementById('budget-sliders').style.display='block';
+}
+function calcBudget(){
+  const guests = bqState.guests || 'medium';
+  const venue  = bqState.venue  || 'hotel';
+  const appr   = bqState.approach || 'balanced';
+
+  const gMult = {intimate:0.7, medium:1.0, large:1.3, big:1.6};
+  const vMult = {private:1.4, boutique:1.1, hotel:1.0, castle:1.35};
+  const aMult = {careful:0.8, balanced:1.0, generous:1.25};
+  const base  = 24000;
+  const total = Math.round(base * gMult[guests] * vMult[venue] * aMult[appr] / 500) * 500;
+
+  const splits = {
+    venue:   Math.round(total * 0.47 / 500)*500,
+    photo:   Math.round(total * 0.10 / 100)*100,
+    video:   Math.round(total * 0.06 / 100)*100,
+    flowers: Math.round(total * 0.09 / 100)*100,
+    band:    Math.round(total * 0.11 / 100)*100,
+    attire:  Math.round(total * 0.08 / 100)*100,
+    hair:    Math.round(total * 0.03 / 100)*100,
+    trans:   Math.round(total * 0.02 / 100)*100,
+    other:   Math.round(total * 0.04 / 100)*100
+  };
+
+  // clamp photography to realistic range
+  splits.photo = Math.max(1800, Math.min(5500, splits.photo));
+
+  state.budget.questions = bqState;
+  state.budget.values = splits;
+
+  buildSliders(splits);
+
+  const tips = {
+    careful: 'A focused, considered budget. Quality photography and the right venue tend to matter most — the rest can be adjusted.',
+    balanced: 'A good balance. You have flexibility to invest where it counts and make considered choices elsewhere.',
+    generous: 'A generous budget with room to invest in what matters most to you — including photography that will last long after the day.'
+  };
+
+  document.getElementById('budget-intro-tip').querySelector('p').textContent = tips[appr] || tips.balanced;
+  document.getElementById('budget-questions').style.display='none';
+  document.getElementById('budget-result').style.display='block';
+  document.getElementById('budget-sliders').style.display='block';
+  updateBudgetDisplay();
+  markNav('budget');
+}
+function setDefaultSliders(){
+  const defaults = {venue:14000,photo:2800,video:1500,flowers:2500,band:3000,attire:2500,hair:800,trans:600,other:800};
+  state.budget.values = defaults;
+  buildSliders(defaults);
+  updateBudgetDisplay();
+}
+const catLabels = [
+  {id:'venue',label:'Venue and catering'},
+  {id:'photo',label:'Photography'},
+  {id:'video',label:'Videography'},
+  {id:'flowers',label:'Flowers and decor'},
+  {id:'band',label:'Band and music'},
+  {id:'attire',label:'Attire'},
+  {id:'hair',label:'Hair and makeup'},
+  {id:'trans',label:'Transport'},
+  {id:'other',label:'Other / contingency'}
+];
+const catRanges = {
+  venue:[5000,35000,500], photo:[1200,6000,100], video:[0,4000,100],
+  flowers:[500,8000,100], band:[1000,6500,100], attire:[500,8000,100],
+  hair:[300,2500,50], trans:[200,2000,50], other:[0,4000,100]
+};
+const locks = {};
+function buildSliders(vals){
+  const wrap = document.getElementById('slider-rows');
+  wrap.innerHTML = catLabels.map(c=>{
+    const [mn,mx,st] = catRanges[c.id];
+    const v = vals[c.id] || mn;
+    return `<div class="slider-wrap" id="sw-${c.id}">
+      <div class="slider-header">
+        <span class="slider-label">${c.label}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="slider-value" id="sv-${c.id}">${fmt(v)}</span>
+          <div class="slider-lock" id="lock-${c.id}" onclick="toggleLock('${c.id}')" title="Lock this item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" id="sl-${c.id}" oninput="onSlider('${c.id}',this.value)">
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleLock(id){
+  locks[id] = !locks[id];
+  const el = document.getElementById('lock-'+id);
+  const sl = document.getElementById('sl-'+id);
+  el.classList.toggle('locked', locks[id]);
+  el.style.color = locks[id] ? '#fff' : '';
+  sl.disabled = locks[id];
+}
+function onSlider(id, val){
+  state.budget.values[id] = parseInt(val);
+  document.getElementById('sv-'+id).textContent = fmt(parseInt(val));
+  updateBudgetDisplay();
+}
+function cur(v){return '\u20ac'+Math.round(v).toLocaleString('en-IE');}
+function fmt(v){return '\u20ac'+Math.round(v).toLocaleString('en-IE');}
+function updateBudgetDisplay(){
+  let total=0;
+  catLabels.forEach(c=>{
+    const el=document.getElementById('sl-'+c.id);
+    if(el){ const v=parseInt(el.value); state.budget.values[c.id]=v; total+=v; document.getElementById('sv-'+c.id).textContent=fmt(v); }
+    else if(state.budget.values[c.id]){ total+=state.budget.values[c.id]; }
+  });
+  const photo = state.budget.values.photo || 0;
+  const pct = Math.round((photo/total)*100);
+  const tm = document.getElementById('b-total-metric');
+  const pp = document.getElementById('b-photo-pct');
+  if(tm) tm.textContent = cur(total);
+  if(pp){ pp.textContent = pct+'%'; pp.parentElement.querySelector('.metric-sub') && (pp.parentElement.querySelector('.metric-sub').textContent = 'of total'); }
+
+  const bd = document.getElementById('b-breakdown');
+  if(bd) bd.innerHTML = catLabels.map(c=>`<div class="cost-row"><span class="cost-label">${c.label}</span><span class="cost-val">${cur(state.budget.values[c.id]||0)}</span></div>`).join('')+`<div class="cost-row"><span class="cost-label">Total</span><span class="cost-val">${cur(total)}</span></div>`;
+
+  const tp = document.querySelector('#b-tip p');
+  if(tp){
+    if(pct<8) tp.textContent='Photography is at '+pct+'% of your budget. Worth noting — venue and catering are consumed on the day. Your images last forever.';
+    else if(pct>18) tp.textContent='Photography at '+pct+'% is a significant investment. Make sure your package includes full day coverage, all files, and an album.';
+    else tp.textContent='Photography at '+pct+'% sits in a healthy range. A full-day photographer in Kerry typically runs from \u20ac2,200 to \u20ac3,800 — worth allocating enough to get this right.';
+  }
+  state.budget.saved = false;
+  document.getElementById('saved-indicator').classList.remove('visible');
+}
+function saveBudget(){
+  state.budget.saved = true;
+  document.getElementById('saved-indicator').classList.add('visible');
+  markNav('budget');
+}
+function resetBudget(){
+  Object.keys(locks).forEach(k=>{ locks[k]=false; });
+  document.getElementById('budget-questions').style.display='block';
+  document.getElementById('budget-result').style.display='none';
+  document.getElementById('budget-sliders').style.display='none';
+  Object.keys(bqState).forEach(k=>delete bqState[k]);
+  document.querySelectorAll('.bq-btn').forEach(b=>b.classList.remove('selected'));
+}
+
+// ─── STYLE QUIZ ──────────────────────────────────────────────────
+const styleQs = [
+  {id:'feel', q:'When you imagine your wedding photos, what feeling do you want first?',
+   opts:[{v:'romantic',l:'Romantic and timeless'},{v:'joyful',l:'Bright and joyful'},{v:'raw',l:'Raw and emotional'},{v:'dramatic',l:'Dramatic and cinematic'}]},
+  {id:'moment', q:'Which matters most to you in a photograph?',
+   opts:[{v:'light',l:'Beautiful light and atmosphere'},{v:'truth',l:'A genuine moment, exactly as it happened'},{v:'composition',l:'Interesting composition and artistry'},{v:'blend',l:'A blend — I\'ll know it when I see it'}]},
+  {id:'camera', q:'How are you with a camera on you?',
+   opts:[{v:'love',l:'Love it — direct us completely'},{v:'ok',l:'Fine with a bit of direction'},{v:'shy',l:'A little camera shy, prefer natural'},{v:'invisible',l:'Happiest when we forget the camera is there'}]},
+  {id:'portraits', q:'What kind of couple portrait session appeals most?',
+   opts:[{v:'golden',l:'A long golden hour walk somewhere beautiful'},{v:'short',l:'Short and sweet — 20 minutes is plenty'},{v:'adventure',l:'An adventure — cliff, mountain, or shoreline'},{v:'minimal',l:'We\'d honestly rather skip it'}]},
+  {id:'family', q:'How important are family group shots to you?',
+   opts:[{v:'essential',l:'Essential — lots of combinations'},{v:'some',l:'A few key groupings'},{v:'minimal',l:'Just immediate family'},{v:'none',l:'We\'d rather keep it relaxed'}]},
+  {id:'dayafter', q:'Would a separate shoot the day after interest you?',
+   opts:[{v:'yes',l:'Yes — especially outdoors'},{v:'maybe',l:'Possibly, if it suited the location'},{v:'no',l:'Not for us'}]},
+  {id:'style2', q:'Which comes closest to your taste in photography?',
+   opts:[{v:'film',l:'Film-like, slightly faded, warm'},{v:'editorial',l:'Clean and editorial'},{v:'moody',l:'Dark and moody'},{v:'bright',l:'Bright and airy'}]},
+  {id:'priority', q:'What matters most to you about your wedding photography, honestly?',
+   opts:[{v:'story',l:'Telling the full story of our day'},{v:'us',l:'Beautiful images of just the two of us'},{v:'people',l:'Capturing our guests and the atmosphere'},{v:'legacy',l:'Images we will still love in 30 years'}]}
+];
+
+let sqIdx = 0;
+const MIN_STYLE_Q = 3;
+
+function renderStyleQ(){
+  if(sqIdx >= styleQs.length){ calcStyle(); return; }
+  const q = styleQs[sqIdx];
+  document.getElementById('sq-qnum').textContent = 'Question '+(sqIdx+1)+' of '+styleQs.length;
+  document.getElementById('sq-counter').textContent = 'Question '+(sqIdx+1)+' of '+styleQs.length;
+  document.getElementById('sq-qtext').textContent = q.q;
+  document.getElementById('sq-opts').innerHTML = q.opts.map((o,i)=>`<div class="quiz-opt" id="sqo-${i}" onclick="ansStyleQ('${q.id}','${o.v}',${i})">${o.l}</div>`).join('');
+  const pct = Math.round((sqIdx/styleQs.length)*100);
+  document.getElementById('sq-progress').style.width = pct+'%';
+  const answered = state.style.answeredCount;
+  const calcBtn = document.getElementById('sq-calc-btn');
+  calcBtn.disabled = answered < MIN_STYLE_Q;
+  const badge = document.getElementById('sq-min-badge');
+  if(answered >= MIN_STYLE_Q){ badge.textContent = answered+' answered'; badge.className='pill pill-teal'; }
+  else{ badge.textContent = (MIN_STYLE_Q - answered)+' more for a result'; badge.className='pill pill-pale'; }
+}
+
+function ansStyleQ(qId, val, optIdx){
+  document.querySelectorAll('#sq-opts .quiz-opt').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('sqo-'+optIdx).classList.add('selected');
+  state.style.answers[qId] = val;
+  state.style.answeredCount = Object.keys(state.style.answers).length;
+  setTimeout(()=>{ sqIdx++; renderStyleQ(); }, 280);
+}
+
+function skipStyleQ(){
+  sqIdx++;
+  renderStyleQ();
+}
+
+function retakeStyle(){
+  sqIdx = 0;
+  state.style.answers = {};
+  state.style.answeredCount = 0;
+  state.style.result = null;
+  document.getElementById('style-quiz-wrap').style.display='block';
+  document.getElementById('style-result').style.display='none';
+  renderStyleQ();
+}
+
+function calcStyle(){
+  const a = state.style.answers;
+  const count = state.style.answeredCount;
+  const total = styleQs.length;
+  const confidence = Math.round((count/total)*100);
+
+  // Derive style
+  let styleTitle = 'Your own blend';
+  let styleBody = '';
+
+  const feel = a.feel || '';
+  const moment = a.moment || '';
+  const camera = a.camera || '';
+
+  if(feel==='romantic' && (camera==='ok'||camera==='love')) styleTitle = 'Fine art romantic';
+  else if(feel==='raw' || moment==='truth') styleTitle = 'Documentary storytelling';
+  else if(feel==='dramatic' || a.style2==='moody') styleTitle = 'Emotive editorial';
+  else if(feel==='joyful' || a.style2==='bright') styleTitle = 'Bright and joyful reportage';
+
+  const styleDesc = {
+    'Fine art romantic':'Soft light, deliberate composition, timeless colour. Your album will feel considered and elegant — like a fashion editorial for your day.',
+    'Documentary storytelling':'Pure reportage at heart. Unposed moments, real emotion, the honest truth of your day. The best of these images will surprise you.',
+    'Emotive editorial':'Dramatic light, strong moments, artistic framing. Bold choices that will still feel distinctive in twenty years.',
+    'Bright and joyful reportage':'Warm, energetic, full of life. Light-filled images that feel like your day actually felt.',
+    'Your own blend':'A mix that\'s hard to pin down — which often produces the most interesting work. Documentary at heart, with considered editorial moments for your couple portraits.'
+  };
+  styleBody = styleDesc[styleTitle] || styleDesc['Your own blend'];
+
+  // Camera shyness note
+  let cameraNote = '';
+  if(camera==='shy'||camera==='invisible') cameraNote = 'You mentioned being more comfortable when the camera feels invisible — that\'s worth telling your photographer upfront. It shapes how they work around you.';
+  else if(camera==='love') cameraNote = 'You\'re happy being directed — that opens up more editorial portrait options and makes the couple walk much more fun.';
+
+  // Tags
+  const tags = [];
+  if(feel) tags.push(feel==='romantic'?'Romantic':'Documentary');
+  if(a.portraits==='adventure') tags.push('Adventure shoot');
+  if(a.portraits==='golden') tags.push('Golden hour essential');
+  if(a.family==='essential') tags.push('Lots of formals');
+  if(a.family==='none'||a.family==='minimal') tags.push('Relaxed formals');
+  if(a.dayafter==='yes') tags.push('Day-after shoot');
+
+  // Shoot recommendation
+  const portraits = a.portraits || '';
+  const dayafter = a.dayafter || '';
+  const shootOptions = [];
+
+  if(portraits==='minimal'||portraits==='short'){
+    shootOptions.push({name:'Half day coverage', desc:'Ceremony, formals and a short couple session. Increasingly popular — a focused, unhurried approach that suits shorter modern weddings beautifully.', fit:'Suits couples who want quality over quantity'});
+  } else {
+    shootOptions.push({name:'Full day coverage', desc:'From getting ready through to the evening — the complete story. Gives your photographer time to find the light and the moments.', fit:'Suits couples who want the full narrative'});
+  }
+
+  if(portraits==='adventure'||portraits==='golden'){
+    shootOptions.push({name:'Full day plus golden hour portrait walk', desc:'The couple walk at golden hour is where the hero shots tend to come from. Worth building 45 minutes into the run of day for this.', fit:'Especially good at Kerry\'s west-facing venues'});
+  }
+
+  if(dayafter==='yes'||dayafter==='maybe'){
+    shootOptions.push({name:'Day-after shoot', desc:'Nick offers a shoot the morning after — countryside, mountain or coast, in your wedding attire. A completely different pace and light from the day itself.', fit:'Particularly good for destination and Kerry couples — the landscape is on your doorstep'});
+  }
+
+  if(count < total){
+    shootOptions.push({name:'Engagement or pre-wedding shoot', desc:'Nick offers a pre-wedding shoot to help couples get comfortable in front of the camera before the day. Particularly useful if you answered that you\'re camera shy.', fit:'Worth considering whatever your shoot style'});
+  }
+
+  state.style.result = { title: styleTitle, body: styleBody, tags, cameraNote, shootOptions, confidence, count, total };
+
+  // Render result
+  const mainEl = document.getElementById('style-main-result');
+  mainEl.innerHTML = `
+    <div class="result-eyebrow">Your photo style</div>
+    <div class="result-title">${styleTitle}</div>
+    <div class="result-body">${styleBody}</div>
+    ${cameraNote ? `<div class="result-body" style="margin-top:.5rem;padding-top:.5rem;border-top:0.5px solid rgba(255,255,255,0.15)">${cameraNote}</div>` : ''}
+    <div class="result-tags">${tags.map((t,i)=>`<span class="result-tag${i===0?' highlight':''}">${t}</span>`).join('')}</div>
+    <div class="confidence-bar">
+      <div class="confidence-label">Based on ${count} of ${total} questions</div>
+      <div class="confidence-track"><div class="confidence-fill" style="width:${confidence}%"></div></div>
+      <div class="confidence-note">${confidence < 50 ? 'A starting point — answer more questions to refine this.' : confidence < 80 ? 'A fairly clear picture.' : 'A complete picture.'}</div>
+    </div>`;
+
+  const shootEl = document.getElementById('style-shoot-rec');
+  shootEl.innerHTML = `<div class="shoot-rec-title">Things worth considering for your shoot</div>`+
+    shootOptions.map(s=>`<div class="shoot-option"><div class="shoot-option-name">${s.name}</div><div class="shoot-option-desc">${s.desc}</div><div class="shoot-fit">${s.fit}</div></div>`).join('');
+
+  document.getElementById('style-nick-note').querySelector('p').textContent = 'Nick offers engagement shoots and day-after sessions for couples who want more. A pre-wedding shoot is a great way to get relaxed in front of the camera before the day itself — especially for destination couples arriving just before the wedding.';
+
+  document.getElementById('style-quiz-wrap').style.display='none';
+  document.getElementById('style-result').style.display='block';
+  markNav('style');
+}
+
+// ─── VENUES ──────────────────────────────────────────────────────
+const venues = [
+  {n:'Sheen Falls Lodge',c:'Kenmare',t:'Country house hotel',cluster:'kenmare',
+   f:'West-facing over the Sheen Falls',g:'Terrace and gardens glow from 18:00 to sunset',
+   p:'Suspension bridge, river walk, woodland paths, walled garden',
+   tide:false,b:'April to October',
+   tip:'The falls themselves catch last light beautifully — worth building 20 minutes into the run of day specifically for couple portraits there.',
+   love:{adventure:'The river walk and woodland paths give real depth and adventure to the portrait session.',golden:'West-facing terrace is exceptional at golden hour — one of the best in Kerry.',romantic:'The suspension bridge and falls together are genuinely romantic and unusual.'}},
+  {n:'Kenmare Bay Hotel',c:'Kenmare',t:'Hotel',cluster:'kenmare',
+   f:'South-facing over Kenmare Bay',g:'Bay views catch warm evening light',
+   p:'Bayside terrace, town pier nearby, Ring of Kerry backdrop',
+   tide:false,b:'May to September',
+   tip:'The bay view is the asset here — position couple portraits on the terrace in the hour before sunset. The Ring of Kerry backdrop gives great depth.',
+   love:{golden:'Bay-facing terrace faces into the evening sun perfectly.',joyful:'The open, bright setting suits light and joyful photography well.'}},
+  {n:'Dromquinna Manor',c:'Kenmare',t:'Boutique manor',cluster:'kenmare',
+   f:'South-facing over Kenmare Bay',g:'Jetty and gardens in full golden light',
+   p:'Private jetty, woodland walks, walled garden, boathouse',
+   tide:true,b:'May to October',
+   tip:'The jetty is a signature spot — low tide opens up the shoreline for a 30-minute window that can be spectacular. Worth planning the run of day around the tide.',
+   love:{adventure:'The combination of jetty, boathouse and woodland gives real variety for an adventurous shoot.',golden:'South-facing over the bay — superb golden hour.',romantic:'One of the most romantic settings in Kenmare.'}},
+  {n:'Brook Lane Hotel',c:'Kenmare',t:'Boutique hotel',cluster:'kenmare',
+   f:'Sheltered town setting',g:'Courtyard holds soft light late into the evening',
+   p:'Courtyard garden, Kenmare town access, Ring of Kerry nearby',
+   tide:false,b:'Year round',
+   tip:'The intimate scale suits smaller weddings particularly well — the courtyard is genuinely beautiful in overcast light, which matters in Kerry.',
+   love:{intimate:'Perfectly scaled for a smaller, more intimate wedding.',raw:'Overcast courtyard light suits a more natural, raw documentary style.'}},
+  {n:'Parknasilla Resort',c:'Sneem',t:'Resort hotel',cluster:'kenmare',
+   f:'South-west facing over the Kenmare River',g:'Exceptional Atlantic evening light',
+   p:'Shoreline walks, island views, woodland trails, private coves',
+   tide:true,b:'May to September',
+   tip:'One of the best light locations in Kerry — the estuary at golden hour is genuinely hard to beat. Worth building 90 minutes before sunset into the run of day.',
+   love:{adventure:'Private coves and woodland trails make for a genuinely adventurous portrait session.',golden:'South-west facing Atlantic — possibly the best golden hour venue in Kerry.',dramatic:'The scale of the estuary landscape is dramatic and distinctive.'}},
+  {n:'Dunkerron Manor',c:'Kenmare',t:'Private manor',cluster:'kenmare',
+   f:'Sheltered south-facing grounds',g:'Walled garden holds light until late',
+   p:'Formal gardens, estate woodland, manor facade',
+   tide:false,b:'April to October',
+   tip:'Exclusive use venue — the grounds are entirely yours for the day. The walled garden in particular rewards late evening light.',
+   love:{romantic:'The formal gardens and manor facade are classically romantic.',editorial:'The estate setting lends itself to a more editorial, composed approach.'}},
+  {n:'Westcove House',c:'Castlecove',t:'Private house',cluster:'kenmare',
+   f:'South-facing over the Kenmare River',g:'Uninterrupted Atlantic golden hour',
+   p:'Private shoreline, estuary views, garden terraces',
+   tide:true,b:'May to September',
+   tip:'Remote and extraordinary — the combination of private shoreline and Atlantic light makes this one of the most photographically rewarding venues in Kerry. An adventure in itself.',
+   love:{adventure:'Private shoreline and estuary access — genuinely extraordinary for an adventurous shoot.',golden:'Uninterrupted south-facing Atlantic light. Hard to beat.',dramatic:'The remote coastal setting creates drama that\'s difficult to replicate.'}},
+  {n:'Great Southern Killarney',c:'Killarney',t:'Grand hotel',cluster:'killarney',
+   f:'East-facing gardens',g:'Garden light best mid-morning to early afternoon',
+   p:'Formal gardens, Killarney town, lakes 10 minutes away',
+   tide:false,b:'Year round',
+   tip:'The grand facade works best in soft overcast light or early morning. Lakes of Killarney are 10 minutes away and give outstanding evening portrait options.',
+   love:{romantic:'The grand facade and formal gardens have a timeless romantic quality.',legacy:'A setting that will look as beautiful in photographs in 30 years as it does today.'}},
+  {n:'Ballyseede Castle',c:'Tralee',t:'Castle',cluster:'killarney',
+   f:'South-facing terrace and grounds',g:'Terrace glows from 18:30 to sunset',
+   p:'Walled garden, lime tree avenue, river walk, castle facade',
+   tide:false,b:'April to October',
+   tip:'The lime tree avenue is a signature spot — use it for the couple portrait walk. The terrace faces west and is spectacular in late evening light.',
+   love:{dramatic:'Castle facade with dramatic lime tree avenue — strong editorial material.',golden:'West-facing terrace is superb from 18:30 onwards.',romantic:'Lime tree avenue and castle grounds are classically beautiful.'}},
+  {n:'Aghadoe Heights Hotel',c:'Killarney',t:'Luxury hotel',cluster:'killarney',
+   f:'West-facing over the Lakes of Killarney',g:'One of the best sunset views in Ireland from the terrace',
+   p:'Terrace over the lakes, Killarney National Park, Ross Castle nearby',
+   tide:false,b:'Year round',
+   tip:'The terrace view at golden hour is the whole reason to be here. Plan the portrait walk to end on the terrace as the sun drops over the lakes — it\'s one of a kind.',
+   love:{golden:'Arguably the best golden hour terrace view in Kerry.',dramatic:'The scale of the lakes and mountains behind gives extraordinary drama.',legacy:'Images from this terrace will be timeless.'}},
+  {n:'The Brehon Hotel',c:'Killarney',t:'Hotel',cluster:'killarney',
+   f:'South-facing with Killarney views',g:'Gardens catch afternoon and evening light well',
+   p:'Hotel gardens, Killarney National Park access, INEC nearby',
+   tide:false,b:'Year round',
+   tip:'The national park on the doorstep is the real asset — it gives portrait location variety well beyond what the hotel grounds alone would offer.',
+   love:{adventure:'National Park access gives real variety and scope for the portrait session.',joyful:'Open, well-lit setting suits a bright and joyful approach.'}},
+  {n:'Cahernane House Hotel',c:'Killarney',t:'Country house',cluster:'killarney',
+   f:'Sheltered east-facing grounds',g:'Woodland and garden light is soft and consistent',
+   p:'Walled garden, woodland walks, river, Killarney estate feel',
+   tide:false,b:'March to October',
+   tip:'The most intimate of the Killarney venues — the walled garden and woodland paths suit a relaxed, natural portrait style particularly well.',
+   love:{raw:'Soft woodland light is ideal for documentary and natural photography.',romantic:'Walled garden and river walk have a quiet, private romance.'}},
+  {n:'Muckross Park Hotel',c:'Killarney',t:'Luxury hotel',cluster:'killarney',
+   f:'Set within Killarney National Park',g:'Woodland light is beautiful and consistent in any weather',
+   p:'Muckross Lake, abbey ruins, national park trails, old weir bridge',
+   tide:false,b:'Year round',
+   tip:'Muckross Abbey and the old weir bridge are genuinely extraordinary locations — 10 minutes from the hotel and well worth building into the run of day as portrait locations.',
+   love:{adventure:'Abbey ruins and weir bridge create genuinely extraordinary portrait settings.',dramatic:'The abbey ruins in particular have a drama and history that is hard to replicate anywhere.',legacy:'Muckross Abbey photographs will look as powerful in 50 years as they do today.'}}
+];
+
+let selV = null;
+function renderVenues(){
+  const styleResult = state.style.result;
+  const styleTitle = styleResult ? styleResult.title.toLowerCase() : '';
+  const portraits = state.style.answers.portraits || '';
+  const feel = state.style.answers.feel || '';
+
+  // Build match keywords from style
+  const matchKeys = [];
+  if(feel==='romantic') matchKeys.push('romantic');
+  if(feel==='dramatic') matchKeys.push('dramatic');
+  if(feel==='raw') matchKeys.push('raw');
+  if(feel==='joyful') matchKeys.push('joyful');
+  if(portraits==='adventure') matchKeys.push('adventure');
+  if(portraits==='golden') matchKeys.push('golden');
+  if(state.style.answers.style2==='editorial') matchKeys.push('editorial');
+
+  const matchNote = document.getElementById('venue-match-note');
+  const matchText = document.getElementById('venue-match-text');
+  if(matchKeys.length > 0 && styleResult){
+    matchNote.style.display='block';
+    matchText.textContent = 'Based on your style profile, we\'ve flagged venues that might particularly suit you — look for the note on each.';
+  } else {
+    matchNote.style.display='none';
+  }
+
+  document.getElementById('venue-list').innerHTML = venues.map((v,i)=>{
+    const matchKey = matchKeys.find(k=>v.love && v.love[k]);
+    const isMatch = !!matchKey;
+    return `<div class="venue-card${selV===i?' selected':''}${isMatch?' match':''}" onclick="selVenue(${i})">
+      <div class="venue-name">${v.n}</div>
+      <div class="venue-meta">${v.c} &nbsp;·&nbsp; ${v.t}${v.tide?' &nbsp;·&nbsp; <span class="pill pill-teal" style="font-size:9px;padding:2px 6px">Tidal</span>':''}</div>
+      ${isMatch?`<div class="venue-love">You might love this — ${v.love[matchKey].split('.')[0].toLowerCase()}</div>`:''}
+    </div>`;
+  }).join('');
+
+  const vd = document.getElementById('venue-detail-wrap');
+  if(selV !== null){
+    const v = venues[selV];
+    const matchKey = matchKeys.find(k=>v.love && v.love[k]);
+    vd.style.display='block';
+    vd.innerHTML=`<div class="venue-detail">
+      <div class="vd-name">${v.n}</div>
+      <div class="vd-sub">${v.c} &nbsp;·&nbsp; ${v.t}</div>
+      <div class="vd-row"><div class="vd-label">Orientation</div><div class="vd-val">${v.f}</div></div>
+      <div class="vd-row"><div class="vd-label">Golden hour</div><div class="vd-val">${v.g}</div></div>
+      <div class="vd-row"><div class="vd-label">Best months</div><div class="vd-val">${v.b}</div></div>
+      <div class="vd-row"><div class="vd-label">Portrait spots</div><div class="vd-val">${v.p}</div></div>
+      ${v.tide?'<div class="vd-row"><div class="vd-label">Tide note</div><div class="vd-val">Tidal venue — plan portrait timing around low water for best access</div></div>':''}
+      <div class="vd-tip"><div class="vd-tip-label">Photographer\'s note</div><div class="vd-tip-val">${v.tip}</div></div>
+      ${matchKey&&v.love[matchKey]?`<div class="vd-match"><div class="vd-match-label">Why you might love this</div><div class="vd-match-val">${v.love[matchKey]}</div></div>`:''}
+    </div>`;
+  } else {
+    vd.style.display='none';
+  }
+}
+function selVenue(i){ selV = selV===i ? null : i; renderVenues(); }
+
+// ─── TIMELINE ────────────────────────────────────────────────────
+function fmtT(h){const hh=Math.floor(h);const mm=Math.round((h-hh)*60);return hh+':'+(mm<10?'0':'')+mm;}
+function buildTimeline(){
+  const format = document.getElementById('t-format').value;
+  const ch = parseInt(document.getElementById('t-cer').value);
+  const gc = parseInt(document.getElementById('t-guests').value);
+  const wk = document.getElementById('t-walk').value;
+  const fm = gc<=40?20:gc<=80?30:gc<=120?45:55;
+
+  // Style-driven note
+  const styleNote = document.getElementById('timeline-style-note');
+  const styleText = document.getElementById('timeline-style-text');
+  if(state.style.result){
+    styleNote.style.display='block';
+    const a = state.style.answers;
+    let note = '';
+    if(a.camera==='shy'||a.camera==='invisible') note = 'You mentioned being camera shy — we\'ve kept the formal portrait time lean. The best images will come naturally during the day rather than from extended posed sessions.';
+    else if(a.portraits==='adventure') note = 'You love an adventure — we\'ve kept space in the run of day for a proper golden hour portrait walk. Don\'t let the schedule push this out.';
+    else if(a.portraits==='minimal') note = 'You\'d rather not spend a lot of time on portraits — this timeline reflects that. Short, efficient, with the best light.';
+    else note = 'Based on your style profile — '+state.style.result.title+'. Timing shaped around what suits you.';
+    styleText.textContent = note;
+  } else {
+    styleNote.style.display='none';
+  }
+
+  const items = [];
+
+  if(format==='elopement'){
+    items.push({t:ch-1,name:'Getting ready',detail:'Photographer arrives for final prep and detail shots.',tag:'Details and portraits',dot:'#5DCAA5'});
+    items.push({t:ch,name:'Ceremony',detail:'Intimate ceremony — full coverage.',tag:'Ceremony coverage',dot:'#D85A30'});
+    items.push({t:ch+0.75,name:'Couple portraits',detail:'Relaxed portrait session — no formals, no schedule.',tag:'Couple session',dot:'#c47c2a'});
+    items.push({t:ch+2,name:'Celebration',detail:'Photographer covers the celebration.',tag:'Candid coverage',dot:'#9FE1CB'});
+  } else if(format==='half'){
+    items.push({t:ch-1.5,name:'Getting ready',detail:'Bridal prep — window light essential. Photographer arrives.',tag:'Bridal portraits and details',dot:'#5DCAA5'});
+    items.push({t:ch,name:'Ceremony',detail:'Full ceremony coverage.',tag:'Ceremony',dot:'#D85A30'});
+    items.push({t:ch+0.75,name:'Confetti and guests',detail:'Brief — 15 minutes keeps energy up.',tag:'Confetti and candids',dot:'#b8963e'});
+    items.push({t:ch+1,name:'Family formals',detail:`${fm} minutes. Keep the list tight.`,tag:`${Math.round(gc/8)} groupings`,dot:'#AFA9EC'});
+    items.push({t:ch+1+fm/60,name:'Couple portraits',detail:'30 to 40 minutes — best available light.',tag:'Couple session',dot:'#c47c2a'});
+    items.push({t:ch+2.25,name:'Drinks and meal',detail:'Photographer covers key moments.',tag:'Speeches, toast, cake cut',dot:'#85B7EB'});
+  } else {
+    items.push({t:ch-3,name:'Getting ready',detail:'Bridal prep — window light is key. Photographer arrives.',tag:'Bridal portraits and detail shots',dot:'#5DCAA5'});
+    items.push({t:ch-1.5,name:'Groom prep',detail:'Groom and groomsmen — usually 45 minutes.',tag:'Rings, shoes, buttonholes',dot:'#85B7EB'});
+    items.push({t:ch,name:'Ceremony',detail:'Full ceremony — no rushing.',tag:'Full coverage',dot:'#D85A30'});
+    items.push({t:ch+1,name:'Confetti and congratulations',detail:'Keep it brief — 15 to 20 minutes.',tag:'Group confetti, first portraits',dot:'#b8963e'});
+    items.push({t:ch+1.25,name:'Family formals',detail:`Allow ${fm} minutes. Send a list in advance.`,tag:`Around ${Math.round(gc/8)} groupings`,dot:'#AFA9EC'});
+    items.push({t:ch+1.25+fm/60,name:'Drinks reception',detail:'Guests mingle. Candid coverage throughout.',tag:'Reportage',dot:'#9FE1CB'});
+    if(wk!=='no'){
+      items.push({t:ch+2.5,name:'Couple portrait walk',detail:`${wk==='yes'?50:20} minutes — plan around golden hour.`,tag:'Hero album shots',dot:'#c47c2a'});
+    }
+    items.push({t:ch+3,name:'Wedding breakfast',detail:'Speeches, first dance, cake cut.',tag:'Key reception moments',dot:'#85B7EB'});
+    items.push({t:ch+6,name:'Evening reception',detail:'Dance floor, atmosphere, late light portraits.',tag:'Dance floor and nighttime portraits',dot:'#534AB7'});
+  }
+
+  document.getElementById('tl-output').innerHTML = items.map((it,i)=>`
+    <div class="tl-item">
+      <div class="tl-time">${fmtT(it.t)}</div>
+      <div class="tl-spine"><div class="tl-dot" style="background:${it.dot}"></div>${i<items.length-1?'<div class="tl-line"></div>':''}</div>
+      <div class="tl-body"><div class="tl-name">${it.name}</div><div class="tl-detail">${it.detail}</div><div class="tl-photo-tag">${it.tag}</div></div>
+    </div>`).join('');
+
+  const tip = document.querySelector('#tl-tip p');
+  if(format==='elopement') tip.textContent='An elopement or micro wedding changes the whole dynamic — more time, less schedule pressure. The best portrait work often comes from these days.';
+  else if(format==='half') tip.textContent='Shorter days are increasingly common and work beautifully with the right planning. Tighter schedule means every decision about light and timing matters more.';
+  else tip.textContent = wk==='yes'?'Your portrait walk is planned around golden hour — this is where your best album images will come from. Build the run of day around the light, not the other way around.':'Consider a golden hour portrait walk. Even 20 minutes in good evening light produces images that define an album.';
+}
+
+// ─── SHOT LIST ───────────────────────────────────────────────────
+const shotSections = [
+  {title:'Getting ready', shots:[
+    {t:'Dress hanging by window light',tag:'Detail'},
+    {t:'Rings on the invitation or flowers',tag:'Detail'},
+    {t:'First look at the bouquet',tag:'Moment'},
+    {t:'Shoes, perfume, small heirlooms',tag:'Detail'},
+    {t:'Getting into the dress — the zip or buttons',tag:'Moment'},
+  ]},
+  {title:'Ceremony', shots:[
+    {t:'Groom seeing partner for the first time',tag:'Moment'},
+    {t:'Full ceremony wide shot',tag:'Establishing'},
+    {t:'Exchange of vows — close expression',tag:'Moment'},
+    {t:'Ring exchange — hands detail',tag:'Detail'},
+    {t:'First kiss',tag:'Moment'},
+    {t:'Walking back up the aisle',tag:'Moment'},
+    {t:'Guests\' faces during the ceremony',tag:'Atmosphere'},
+  ]},
+  {title:'Post ceremony', shots:[
+    {t:'Confetti throw',tag:'Moment'},
+    {t:'Guests congratulating the couple',tag:'Atmosphere'},
+    {t:'Both sets of parents together',tag:'Formals'},
+    {t:'Full wedding party',tag:'Formals'},
+  ]},
+  {title:'Couple portraits', shots:[
+    {t:'Couple alone — relaxed portrait',tag:'Portrait'},
+    {t:'Couple in landscape — venue establishing shot',tag:'Portrait'},
+    {t:'Golden hour walk — backlit',tag:'Portrait'},
+    {t:'Laughing together — unposed',tag:'Portrait'},
+  ]},
+  {title:'Reception', shots:[
+    {t:'First dance — wide and close',tag:'Moment'},
+    {t:'Parent dance',tag:'Moment'},
+    {t:'Cake cut',tag:'Moment'},
+    {t:'Speech reactions — guests laughing',tag:'Atmosphere'},
+    {t:'Tables and styling before guests arrive',tag:'Detail'},
+    {t:'End of night dance floor energy',tag:'Atmosphere'},
+  ]},
+  {title:'Special and multi-day', shots:[
+    {t:'Day-after outdoor shoot — countryside or coast',tag:'Additional shoot',special:true},
+    {t:'Sunrise shoot — mountain or cliff',tag:'Adventure',special:true},
+    {t:'Engagement shoot — relaxed and exploratory',tag:'Pre-wedding',special:true},
+    {t:'Multi-day event — arrival day portraits',tag:'Destination',special:true},
+    {t:'Water or boat — sea or lough',tag:'Adventure',special:true},
+  ]},
+];
+
+function renderShots(){
+  const allShots = shotSections.flatMap((s,si)=>s.shots.map((sh,sj)=>({...sh,si,sj,key:`${si}-${sj}`})));
+  const total = allShots.length;
+  const checkedCount = state.shots.checked.size;
+
+  document.getElementById('shot-list-wrap').innerHTML = shotSections.map((sec,si)=>`
+    <div class="shot-section-title">${sec.title}</div>
+    ${sec.shots.map((sh,sj)=>{
+      const key=`${si}-${sj}`;
+      const on = state.shots.checked.has(key);
+      return `<div class="shot-item">
+        <div class="shot-check${on?' on':''}" onclick="toggleShot('${key}')">
+          ${on?'<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.5 2.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>':''}
+        </div>
+        <div style="flex:1">
+          <div class="shot-text">${sh.t}</div>
+          <div class="${sh.special?'shot-special':'shot-tag'}">${sh.tag}</div>
+        </div>
+      </div>`;
+    }).join('')}`).join('');
+
+  const pct = Math.round((checkedCount/total)*100);
+  document.getElementById('shot-bar').style.width=pct+'%';
+  document.getElementById('shot-label').textContent=checkedCount+' of '+total+' selected';
+
+  const sb = document.getElementById('shot-status');
+  if(checkedCount<5){sb.textContent='Start selecting';sb.className='pill pill-pale';}
+  else if(checkedCount<15){sb.textContent='Story forming';sb.className='pill pill-gold';}
+  else{sb.textContent='Strong story arc';sb.className='pill pill-teal';}
+
+  // Shoot recommendation based on shot selection
+  const hasSpecial = [...state.shots.checked].some(k=>{ const [si]=k.split('-'); return parseInt(si)===5; });
+  const checkedShots = [...state.shots.checked].map(k=>{ const [si,sj]=k.split('-'); return shotSections[si]?.shots[sj]; }).filter(Boolean);
+  const hasAdventure = checkedShots.some(s=>s.tag==='Adventure'||s.tag==='Adventure shoot');
+  const hasDayAfter = checkedShots.some(s=>s.t&&s.t.includes('Day-after'));
+  const hasEngagement = checkedShots.some(s=>s.t&&s.t.includes('Engagement'));
+
+  const recEl = document.getElementById('shot-recommendation');
+  const recContent = document.getElementById('shot-rec-content');
+  if(checkedCount >= 5){
+    recEl.style.display='block';
+    let recs = [];
+    if(hasDayAfter) recs.push({name:'Day-after shoot',desc:'You\'ve selected day-after options — Nick offers dedicated outdoor shoots the morning after in Kerry\'s landscape.'});
+    if(hasAdventure) recs.push({name:'Adventure or location shoot',desc:'Your selections suggest you\'re interested in something beyond the hotel grounds. Worth talking through what\'s nearby.'});
+    if(hasEngagement) recs.push({name:'Pre-wedding shoot',desc:'A great way to get comfortable in front of the camera and get a feel for how Nick works before the day itself.'});
+    if(!hasDayAfter && !hasAdventure && checkedCount > 15) recs.push({name:'Full day coverage',desc:'Your selections cover the full arc of the day — full day coverage will give your photographer the time to find all of these moments.'});
+    if(recs.length===0) recs.push({name:'Half or full day',desc:'Your selections so far could suit either format. The balance between portraits and reportage will help shape the recommendation.'});
+    recContent.innerHTML = recs.map(r=>`<div class="shoot-option"><div class="shoot-option-name">${r.name}</div><div class="shoot-option-desc">${r.desc}</div></div>`).join('');
+  } else {
+    recEl.style.display='none';
+  }
+  markNav('shots');
+}
+
+function toggleShot(key){ state.shots.checked.has(key)?state.shots.checked.delete(key):state.shots.checked.add(key); renderShots(); }
+
+// ─── LIGHT ───────────────────────────────────────────────────────
+const lightData = {
+  kenmare:{sr:'7:02',ss:'20:14',gh:'19:14',q:'Excellent',tide:'Inch Beach and Dromquinna low tide 8:30 am / 21:10 — excellent for evening portraits'},
+  killarney:{sr:'7:05',ss:'20:10',gh:'19:10',q:'Very good',tide:'N/A — inland venues. Lakes of Killarney accessible for evening portraits'},
+  coastal:{sr:'7:00',ss:'20:20',gh:'19:20',q:'Excellent',tide:'Atlantic-facing — low tide windows critical for beach and shoreline portraits. Check marine.ie for exact times'},
+};
+const wxd=[{m:'Jan',p:20},{m:'Feb',p:30},{m:'Mar',p:40},{m:'Apr',p:60},{m:'May',p:70},{m:'Jun',p:80},{m:'Jul',p:80},{m:'Aug',p:70},{m:'Sep',p:70},{m:'Oct',p:50},{m:'Nov',p:30},{m:'Dec',p:20}];
+
+function updateLight(){
+  const cluster = document.getElementById('w-cluster').value;
+  const d = lightData[cluster];
+  const coastal = document.getElementById('w-coastal').value;
+  const dv = document.getElementById('w-date').value;
+  const mi = dv ? new Date(dv).getMonth() : 8;
+  const wx = wxd[mi];
+
+  document.getElementById('light-metrics').innerHTML=`
+    <div class="metric"><div class="metric-label">Sunrise</div><div class="metric-value">${d.sr}</div><div class="metric-sub">am</div></div>
+    <div class="metric"><div class="metric-label">Golden hour</div><div class="metric-value">${d.gh}</div><div class="metric-sub">pm onwards</div></div>
+    <div class="metric"><div class="metric-label">Sunset</div><div class="metric-value">${d.ss}</div><div class="metric-sub">pm</div></div>
+    <div class="metric"><div class="metric-label">Usable light</div><div class="metric-value">${wx.p}%</div><div class="metric-sub">${wx.m} average</div></div>`;
+
+  document.getElementById('light-bar').innerHTML=`
+    <div class="light-seg" style="width:29%;background:#1a1a2e"></div>
+    <div class="light-seg" style="width:4%;background:#3d5a80"></div>
+    <div class="light-seg" style="width:5%;background:#c47c2a"></div>
+    <div class="light-seg" style="width:24%;background:#8aabb8"></div>
+    <div class="light-seg" style="width:18%;background:#c8ba8a"></div>
+    <div class="light-seg" style="width:10%;background:#8aabb8"></div>
+    <div class="light-seg" style="width:5%;background:#c47c2a"></div>
+    <div class="light-seg" style="width:5%;background:#3d5a80"></div>`;
+
+  const tc = document.getElementById('tide-card');
+  if(coastal==='yes'){
+    tc.style.display='block';
+    document.getElementById('tide-body').innerHTML=`<p style="font-size:13px;color:var(--text-mid);margin-bottom:8px;line-height:1.5;font-weight:300">${d.tide}</p><span class="pill pill-teal">Verify at marine.ie for your exact date</span>`;
+  } else tc.style.display='none';
+
+  document.getElementById('wx-grid').innerHTML=wxd.map((w,i)=>`<div class="wx-cell${i===mi?' hl':''}"><div class="wx-month">${w.m}</div><div class="wx-pct" style="color:${w.p>=70?'#1e3d3a':w.p>=50?'#7a6020':'#8b2e2e'}">${w.p}%</div></div>`).join('');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────
+renderStyleQ();
+renderVenues();
+renderShots();
+updateLight();
+buildTimeline();
+</script>
+</body>
+</html>
